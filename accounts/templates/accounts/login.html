@@ -1,0 +1,90 @@
+<!-- accounts/templates/accounts/login.html -->
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Mensageiro</title>
+    <!-- CDN do Tailwind para desenvolvimento rápido -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Cores padrões do feed
+                        feedBase: '#313338',
+                        feedPanel: '#2B2D31',
+                        feedInput: '#1E1F22',
+                        brandPrimary: '#5865F2',
+                        brandHover: '#4752C4'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-feedBase min-h-screen flex items-center justify-center font-sans text-gray-200 antialiased">
+
+    <!-- Container Principal do Login -->
+    <div class="bg-feedPanel p-8 rounded-lg shadow-2xl w-full max-w-md">
+
+        <!-- Cabeçalho -->
+        <div class="text-center mb-8">
+            <h2 class="text-2xl font-bold text-white mb-2">Boas-vindas de volta!</h2>
+            <p class="text-gray-400 text-sm">Estamos muito felizes em ver você novamente.</p>
+        </div>
+
+        <!-- Formulário -->
+        <form method="POST" action="{% url 'login' %}" class="space-y-4">
+            {% csrf_token %}
+
+            <!-- Tratamento de Erros de Login -->
+            {% if form.non_field_errors %}
+            <div class="bg-red-500/10 border border-red-500 text-red-400 text-sm p-3 rounded mb-4">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            <!-- Campo de Usuário -->
+            <div>
+                <label for="{{ form.username.id_for_label }}"
+                    class="block text-xs font-bold text-gray-300 uppercase tracking-wide mb-2">
+                    Usuário <span class="text-red-500">*</span>
+                </label>
+                <input type="text" name="{{ form.username.name }}" id="{{ form.username.id_for_label }}" required
+                    class="w-full bg-feedInput text-white border-none focus:ring-2 focus:ring-brandPrimary rounded p-3 outline-none transition-all">
+            </div>
+
+            <!-- Campo de Senha -->
+            <div>
+                <label for="{{ form.password.id_for_label }}"
+                    class="block text-xs font-bold text-gray-300 uppercase tracking-wide mb-2">
+                    Senha <span class="text-red-500">*</span>
+                </label>
+                <input type="password" name="{{ form.password.name }}" id="{{ form.password.id_for_label }}" required
+                    class="w-full bg-feedInput text-white border-none focus:ring-2 focus:ring-brandPrimary rounded p-3 outline-none transition-all">
+            </div>
+
+            <!-- Botão de Submit -->
+            <div class="pt-2">
+                <button type="submit"
+                    class="w-full bg-brandPrimary hover:bg-brandHover text-white font-semibold py-3 rounded transition-colors duration-200">
+                    Entrar
+                </button>
+            </div>
+        </form>
+
+        <!-- Link para Registro -->
+        <div class="mt-4 text-sm text-gray-400">
+            Precisando de uma conta?
+            <a href="{% url 'register' %}" class="text-[#00A8FC] hover:underline font-medium">Registre-se</a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
